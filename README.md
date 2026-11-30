@@ -18,7 +18,7 @@ Ubuntu 24.04, **root**, 4 vCPU, 16 GB RAM, ~30 GB Disk-Kontingent (`df` zeigt me
   PHP 8.3 + Composer (inkl. intl, gd, pdo_mysql, redis, zip …), Go 1.24, Rust 1.97, Java 21 + Maven/Gradle,
   Ruby 3.3, gcc/clang/cmake, Docker 29 + Compose, PostgreSQL 16, Redis 7, Chrome + Playwright, ffmpeg,
   ImageMagick, gh, jq, yq, ripgrep.
-- **Fehlt:** MySQL/MariaDB, sqlite3-CLI, fd, fzf, shellcheck, Vercel CLI, .NET, Deno, DDEV → `cloud-setup.sh` ergänzt das Wichtigste.
+- **Fehlt:** MySQL/MariaDB, sqlite3-CLI, fd, fzf, shellcheck, pgvector, Vercel CLI, .NET, Deno, DDEV → `cloud-setup.sh` ergänzt das Wichtigste.
 - **apt, npm -g, pip, composer, cargo, go** funktionieren. bun install lief trotz Doku-Warnung problemlos.
 
 ## Grenzen und Stolpersteine
