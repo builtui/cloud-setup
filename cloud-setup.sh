@@ -124,6 +124,8 @@ apt_job() {
   local pkgs="sqlite3 fd-find fzf shellcheck tree htop unzip zip rsync bat
               mariadb-client $APT_EXTRA"
   [ "$WITH_MARIADB" = 1 ] && pkgs="$pkgs mariadb-server"
+  # pgvector for the Postgres in the base image (version taken from what is installed)
+  for v in $(ls /usr/lib/postgresql 2>/dev/null); do pkgs="$pkgs postgresql-$v-pgvector"; done
   apt-get update -qq || warn "apt-get update fehlgeschlagen"
   # Pakete einzeln nachinstallieren, falls die Sammel-Installation scheitert
   apt-get install -y -qq --no-install-recommends $pkgs >/dev/null 2>&1 || {
