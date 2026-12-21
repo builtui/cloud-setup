@@ -60,6 +60,6 @@ Zusätzlich: CloudKit-Rechte, geteilte Daten und deren Absender, Konflikte zwisc
 4. Nach Korrekturen: der Test dazu und alles, was sie berühren kann. Korrekturen bündeln, statt für jede einzeln zu starten.
 5. Was nur ein echtes Gerät zeigt (Käufe, Mitteilungen, CloudKit zwischen zwei Geräten, Kamera), kommt als kurze Liste zu „Braucht den Nutzer“.
 
-Pro Check nur ein Build und ein Simulator gleichzeitig. Wie viele Projekte parallel laufen, steuert der Nutzer. Ergebnisse nach jedem Schritt im Stand speichern.
+Fehlt ein Simulator für eine schon installierte Systemversion, leg ihn an und lösch ihn am Ende wieder. Weitere Systemversionen lädst du nicht ungefragt herunter, sie sind mehrere Gigabyte groß: im Stand als Lücke nennen und unter „Braucht den Nutzer“ vorschlagen. Pro Check nur ein Build und ein Simulator gleichzeitig. Wie viele Projekte parallel laufen, steuert der Nutzer. Ergebnisse nach jedem Schritt im Stand speichern.
 
 **Mac nicht erreichbar oder Freigabe fehlt:** Mach mit allem anderen weiter, trag den Mac-Teil als offen ein und versuch es bei jeder Fortsetzung erneut. Eine nötige Freigabe nennst du dem Nutzer einmal. Korrekturen heißen bis dahin „behoben, Mac-Test offen“ und werden erst nach grünem Mac-Test zusammengeführt, außer die Projektregeln sagen etwas anderes. Ohne Mac-Teil lautet das Urteil „Noch nicht, weil die Tests auf dem Mac offen sind“.
