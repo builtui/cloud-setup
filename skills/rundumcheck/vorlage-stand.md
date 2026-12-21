@@ -42,6 +42,10 @@ Im eigenen Repo: alle Issues mit Label `rundumcheck`. Hier nur, was dort nicht s
 ## Entscheidungen
 Selbst Entschiedenes mit Grund.
 
+## Beobachtungen
+Was auch anderswo nützen könnte: Anlass, Zusammenhang, Beleg, wofür es nicht gilt. Keine Regeln.
+Weitere Ablage: <nur falls die Projektregeln einen Ort für gemeinsames Wissen nennen, sonst nur hier>
+
 ## Braucht den Nutzer
 Angaben, Entscheidungen, rechtliche Hinweise als Links auf ihre Issues. Blockiert den Launch: ja oder nein.
 
