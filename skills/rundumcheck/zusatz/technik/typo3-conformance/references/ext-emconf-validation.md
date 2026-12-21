@@ -1,0 +1,814 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
+
+# ext_emconf.php Validation Standards (TYPO3 v13)
+
+**Source:** TYPO3 Core API Reference v13.4 - FileStructure/ExtEmconf.html
+**Purpose:** Complete validation rules for ext_emconf.php including critical TER restrictions
+
+## CRITICAL RESTRICTIONS
+
+### ❌ MUST NOT use declare(strict_types=1)
+
+**CRITICAL:** The TYPO3 Extension Repository (TER) upload **WILL FAIL** if `declare(strict_types=1)` is present in ext_emconf.php.
+
+❌ **WRONG:**
+```php
+<?php
+declare(strict_types=1);
+$EM_CONF[$_EXTKEY] = [
+    // configuration
+];
+```
+
+✅ **CORRECT:**
+```php
+<?php
+$EM_CONF[$_EXTKEY] = [
+    // configuration
+];
+```
+
+**Detection:**
+```bash
+grep "declare(strict_types" ext_emconf.php && echo "❌ CRITICAL: TER upload will FAIL" || echo "✅ No strict_types"
+```
+
+### ⚠️ MUST exclude from PHP-CS-Fixer
+
+**CRITICAL:** PHP-CS-Fixer will RE-ADD `declare(strict_types=1)` unless ext_emconf.php is explicitly excluded!
+
+**Build/.php-cs-fixer.dist.php:**
+```php
+$finder = PhpCsFixer\Finder::create()
+    ->in($repoRoot)
+    // CRITICAL: ext_emconf.php must NOT have strict_types - TER cannot parse it
+    ->notPath('ext_emconf.php');
+```
+
+**Why this matters:** Even if you manually remove strict_types, running `php-cs-fixer fix` or a pre-commit hook will add it back, causing TER upload failures.
+
+### ✅ MUST use $_EXTKEY variable
+
+Extensions must reference the global `$_EXTKEY` variable, not hardcode the extension key.
+
+❌ **WRONG:**
+```php
+$EM_CONF['my_extension'] = [
+    // configuration
+];
+```
+
+✅ **CORRECT:**
+```php
+$EM_CONF[$_EXTKEY] = [
+    // configuration
+];
+```
+
+**Detection:**
+```bash
+grep '\$EM_CONF\[$_EXTKEY\]' ext_emconf.php && echo "✅ Uses $_EXTKEY" || echo "❌ Hardcoded key"
+```
+
+### ❌ MUST NOT contain custom code
+
+The ext_emconf.php file must only contain the `$EM_CONF` array assignment. No additional functions, classes, or executable code is allowed.
+
+❌ **WRONG:**
+```php
+<?php
+function getVersion() { return '1.0.0'; }
+$EM_CONF[$_EXTKEY] = [
+    'version' => getVersion(),
+];
+```
+
+❌ **WRONG:**
+```php
+<?php
+$EM_CONF[$_EXTKEY] = [
+    'title' => 'My Extension',
+];
+// Additional initialization code
+require_once 'setup.php';
+```
+
+✅ **CORRECT:**
+```php
+<?php
+$EM_CONF[$_EXTKEY] = [
+    'title' => 'My Extension',
+    'version' => '1.0.0',
+];
+```
+
+**Detection:**
+```bash
+# Check for function/class definitions
+grep -E '^(function|class|interface|trait|require|include)' ext_emconf.php && echo "❌ Contains custom code" || echo "✅ No custom code"
+```
+
+---
+
+## Mandatory Fields
+
+### title
+**Format:** English extension name
+
+**Example:**
+```php
+'title' => 'My Extension',
+```
+
+**Validation:**
+```bash
+grep "'title' =>" ext_emconf.php && echo "✅ Has title" || echo "❌ Missing title"
+```
+
+### description
+**Format:** Short, precise English description of extension functionality
+
+**Requirements:**
+- Clear explanation of what the extension does
+- Should identify the vendor/company for professional extensions
+- Must be meaningful (not just "Extension" or empty)
+- Keep concise but informative (typically 50-150 characters)
+
+**Good Examples:**
+```php
+'description' => 'Adds image support to CKEditor5 RTE - by Lufox',
+'description' => 'Provides advanced content management features for TYPO3 editors',
+'description' => 'Custom form elements for newsletter subscription by Vendor GmbH',
+```
+
+**Bad Examples:**
+```php
+'description' => '',  // Empty
+'description' => 'Extension',  // Too vague
+'description' => 'Some tools',  // Meaningless
+```
+
+**Validation:**
+```bash
+# Check description exists
+grep "'description' =>" ext_emconf.php && echo "✅ Has description" || echo "❌ Missing description"
+
+# Check description is not empty or trivial
+DESC=$(grep -oP "'description' => '\K[^']+(?=')" ext_emconf.php)
+[[ ${#DESC} -gt 20 ]] && echo "✅ Description is meaningful" || echo "⚠️  Description too short or vague"
+```
+
+### version
+**Format:** `[int].[int].[int]` (semantic versioning)
+
+**Examples:**
+- `1.0.0` ✅
+- `2.5.12` ✅
+- `v1.0.0` ❌ (no 'v' prefix)
+- `1.0` ❌ (must have three parts)
+
+**Validation:**
+```bash
+grep -oP "'version' => '\K[0-9]+\.[0-9]+\.[0-9]+" ext_emconf.php && echo "✅ Valid version format" || echo "❌ Invalid version"
+```
+
+### author
+**Format:** Developer name(s), comma-separated for multiple
+
+**Example:**
+```php
+'author' => 'Sebastian Koschel, Sebastian Mendel, Rico Sonntag',
+```
+
+**Validation:**
+```bash
+grep "'author' =>" ext_emconf.php && echo "✅ Has author" || echo "❌ Missing author"
+```
+
+### author_email
+**Format:** Email address(es), comma-separated for multiple
+
+**Example:**
+```php
+'author_email' => 'developer@company.com, other@company.com',
+```
+
+**Validation:**
+```bash
+grep "'author_email' =>" ext_emconf.php | grep -q "@" && echo "✅ Has author_email" || echo "❌ Missing author_email"
+```
+
+### author_company
+**Format:** Company name
+
+**Example:**
+```php
+'author_company' => 'Company Name GmbH',
+```
+
+**Validation:**
+```bash
+grep "'author_company' =>" ext_emconf.php && echo "✅ Has author_company" || echo "⚠️  Missing author_company"
+```
+
+---
+
+## Category Options
+
+**Valid categories:**
+
+| Category | Purpose |
+|----------|---------|
+| `be` | Backend-oriented functionality |
+| `module` | Backend modules |
+| `fe` | Frontend-oriented functionality |
+| `plugin` | Frontend plugins |
+| `misc` | Miscellaneous utilities |
+| `services` | TYPO3 services |
+| `templates` | Website templates |
+| `example` | Example/demonstration extensions |
+| `doc` | Documentation |
+| `distribution` | Full site distributions/kickstarters |
+
+**Example:**
+```php
+'category' => 'fe',
+```
+
+**Validation:**
+```bash
+grep -oP "'category' => '\K[a-z]+(?=')" ext_emconf.php | grep -qE '^(be|module|fe|plugin|misc|services|templates|example|doc|distribution)$' && echo "✅ Valid category" || echo "❌ Invalid category"
+```
+
+---
+
+## State Values
+
+**Valid states:**
+
+| State | Meaning |
+|-------|---------|
+| `alpha` | Initial development phase, unstable |
+| `beta` | Functional but incomplete or under active development |
+| `stable` | Production-ready (author commits to maintenance) |
+| `experimental` | Exploratory work, may be abandoned |
+| `test` | Demonstration or testing purposes only |
+| `obsolete` | Deprecated or unmaintained |
+| `excludeFromUpdates` | Prevents Extension Manager from updating |
+
+**Example:**
+```php
+'state' => 'stable',
+```
+
+**Validation:**
+```bash
+grep -oP "'state' => '\K[a-z]+(?=')" ext_emconf.php | grep -qE '^(alpha|beta|stable|experimental|test|obsolete|excludeFromUpdates)$' && echo "✅ Valid state" || echo "❌ Invalid state"
+```
+
+---
+
+## Constraints Structure
+
+### Format
+```php
+'constraints' => [
+    'depends' => [
+        'typo3' => '13.4.0-13.4.99',
+        'php' => '8.2.0-8.4.99',
+    ],
+    'conflicts' => [
+        'incompatible_ext' => '',
+    ],
+    'suggests' => [
+        'recommended_ext' => '1.0.0-2.99.99',
+    ],
+],
+```
+
+### depends
+**Purpose:** Required dependencies loaded before this extension
+
+**Mandatory entries:**
+- `typo3` - TYPO3 version range
+- `php` - PHP version range
+
+**Example:**
+```php
+'depends' => [
+    'typo3' => '12.4.0-13.4.99',
+    'php' => '8.1.0-8.4.99',
+    'fluid' => '12.4.0-13.4.99',
+],
+```
+
+**Validation:**
+```bash
+grep -A 5 "'depends' =>" ext_emconf.php | grep -q "'typo3'" && echo "✅ TYPO3 dependency" || echo "❌ Missing TYPO3 dep"
+grep -A 5 "'depends' =>" ext_emconf.php | grep -q "'php'" && echo "✅ PHP dependency" || echo "❌ Missing PHP dep"
+```
+
+### conflicts
+**Purpose:** Extensions incompatible with this one
+
+**Example:**
+```php
+'conflicts' => [
+    'old_extension' => '',
+],
+```
+
+### suggests
+**Purpose:** Recommended companion extensions (loaded before current extension)
+
+**Example:**
+```php
+'suggests' => [
+    'news' => '12.1.0-12.99.99',
+],
+```
+
+---
+
+## Version Constraint Format
+
+### TYPO3 Version
+**Format:** `major.minor.patch-major.minor.patch`
+
+**Examples:**
+- `12.4.0-12.4.99` - TYPO3 12 LTS only
+- `13.4.0-13.4.99` - TYPO3 13 LTS only
+- `12.4.0-13.4.99` - Both v12 and v13 (recommended for compatibility)
+
+### PHP Version
+**Format:** `major.minor.patch-major.minor.patch`
+
+**TYPO3 Compatibility:**
+- TYPO3 12 LTS: PHP 8.1-8.5
+- TYPO3 13 LTS: PHP 8.2-8.5
+- TYPO3 14: PHP 8.3-8.5
+
+**Example:**
+```php
+'php' => '8.1.0-8.5.99',  // For v12/v13 compatibility
+'php' => '8.2.0-8.5.99',  // For v13 only
+'php' => '8.3.0-8.5.99',  // For v14 only
+```
+
+### Versions of another extension
+
+Before you call a version in a third-party extension's range missing or wrong, read both registries.
+Packagist and TER do not hold the same versions:
+
+```bash
+# Composer package name: tagged releases; for branches (dev-main) read <package>~dev.json the same way
+curl -sS --fail "https://repo.packagist.org/p2/<vendor>/<package>.json" | jq -r '.packages[][].version'
+# Extension key: versions in TER
+curl -sS --fail "https://extensions.typo3.org/api/v1/extension/<extension_key>/versions" \
+  | jq -r '.[][] | [.number, .review_state, .dependencies.typo3, .dependencies.php] | @tsv'
+```
+
+The TER answer is an array that contains the array of versions, hence `.[][]`. Each entry has `number`,
+`state`, `typo3_versions` (majors, e.g. `[12,13,14]`), `dependencies` (the range per key, e.g.
+`"typo3": ">=12.0.0 <=14.99.99"`), `download` and `review_state`: 0, -1 (insecure) or -2 (outdated). An
+unknown key returns HTTP 404. Take the package name and
+the key from the extension's `composer.json` (`name`, `extra.typo3/cms.extension-key`); a guessed name also
+returns 404.
+
+The lists differ in both directions. One cause of a version that only TER has: Packagist skips a tag when
+`version` in its `composer.json` is another version than the tag (`v1.0.0` and `1.0.0` are the same version).
+
+- **`ext_emconf.php`:** a TER version with `review_state` 0 is a valid bound, also when Packagist lacks it. The
+  Extension Manager ignores versions below 0 when it resolves a dependency (13.4.42 and 14.3.14), so a range
+  that holds only such versions cannot be installed from TER.
+- **`composer.json`:** Composer does not read TER. A constraint that only a TER version satisfies does not
+  resolve from Packagist, although TER can show `composer require …` in `download.composer` for that version (the field can also be
+  empty).
+  It resolves only when the root project configures another repository (VCS, Composer, package) that has it.
+
+---
+
+## Synchronization with composer.json
+
+**Critical:** ext_emconf.php and composer.json must have matching constraints.
+
+"Matching" means the same floor and the same ceiling. The `ext_emconf.php` format is one min–max range, so a Composer constraint with a gap (`^13.4 || ^14.3` excludes 14.0–14.2) maps to the range covering both parts (`13.4.0-14.3.99`). The gap is not a mismatch; `composer.json` remains the authoritative constraint (see `v13-v14-dual-compatibility.md`).
+
+### Mapping Table
+
+| composer.json | ext_emconf.php | Example |
+|--------------|----------------|---------|
+| `"typo3/cms-core": "^12.4 \|\| ^13.4"` | `'typo3' => '12.4.0-13.4.99'` | TYPO3 version |
+| `"typo3/cms-core": "^13.4 \|\| ^14.3"` | `'typo3' => '13.4.0-14.3.99'` | TYPO3 version with a gap |
+| `"php": "^8.1"` | `'php' => '8.1.0-8.4.99'` | PHP version |
+| `"typo3/cms-fluid": "^12.4"` | `'fluid' => '12.4.0-12.4.99'` | Extension dependency |
+
+### Validation Strategy
+```bash
+# Compare TYPO3 versions
+COMPOSER_TYPO3=$(jq -r '.require."typo3/cms-core"' composer.json)
+EMCONF_TYPO3=$(grep -oP "'typo3' => '\K[0-9.-]+" ext_emconf.php)
+echo "Composer: $COMPOSER_TYPO3"
+echo "ext_emconf: $EMCONF_TYPO3"
+# Manual comparison required for ^x.y vs x.y.z-x.y.z format
+
+# Compare PHP versions
+COMPOSER_PHP=$(jq -r '.require.php' composer.json)
+EMCONF_PHP=$(grep -oP "'php' => '\K[0-9.-]+" ext_emconf.php)
+echo "Composer PHP: $COMPOSER_PHP"
+echo "ext_emconf PHP: $EMCONF_PHP"
+```
+
+### Common Mismatch Scenarios
+
+| Scenario | composer.json | ext_emconf.php | Problem |
+|----------|--------------|----------------|---------|
+| PHP range drift | `"php": "^8.2"` | `'php' => '8.1.0-8.4.99'` | ext_emconf allows PHP 8.1 but composer.json does not |
+| TYPO3 range drift | `"typo3/cms-core": "^13.4"` | `'typo3' => '12.4.0-13.4.99'` | ext_emconf claims v12 support but composer.json does not |
+| Missing upper bound | `"php": ">=8.2"` | `'php' => '8.2.0-8.4.99'` | composer.json has no upper bound, ext_emconf does |
+
+**Severity:** 🔴 Critical - Mismatched constraints cause installation failures and misleading TER listings.
+
+### PHP Version Surfaces
+
+When the PHP versions an extension supports change (a PHP release added or dropped), sweep every place that states the range in the same change. The floor is the same everywhere, and every surface with an explicit ceiling names the same ceiling. A Composer caret is the one exception: `^8.2` has the implicit ceiling `<9.0`, so a raised ceiling can leave `composer.json` unchanged.
+
+| Surface | Key | Example for PHP 8.2 to 8.6 |
+|---------|-----|----------------------------|
+| `composer.json` | `require.php`; keep the form it uses | `"php": "^8.2"`, or a per-minor list `~8.2.0 \|\| … \|\| ~8.6.0` (append `\|\| ~8.6.0`) |
+| `ext_emconf.php` | `constraints.depends.php` | `'php' => '8.2.0-8.6.99'` |
+| CI matrix | PHP list in `.github/workflows/*.yml`, `.gitlab-ci.yml` and every CI file it `include:`s (often under `.gitlab/`): raise each entry that tests the ceiling, flat list or `include:` entry; jobs pinned to the floor change only with the floor | `['8.2', '8.3', '8.4', '8.5', '8.6']` |
+| `runTests.sh` | the `PHP_VERSION` validation regex, the `-p` help line and the one-line-per-version list below it name every supported version; the `PHP_VERSION=` default stays the floor (see `runtests-validation.md`) | regex alternation and help list both run from 8.2 to 8.6 |
+| Rector config | `ExtEmConfRector::PHP_VERSION_CONSTRAINT` in the file the `rector --config` call names, usually `Build/rector/config.php`, `Build/rector/rector.php`, `Build/rector.php` or `rector.php` | `'8.2.0-8.6.99'`, the same string as `ext_emconf.php` |
+| Documentation | PHP requirements in `README.md` and `Documentation/` | the same range in prose |
+| PHPStan | `phpVersion` in each `phpstan*.neon` or `phpstan*.neon.dist`: a single value (`80200`) names the floor; the `min`/`max` form (PHPStan 2.0 and later) carries the ceiling in `max`, and PHPStan rejects a `max` above what its version knows (`80699` needs 2.2.15 or later, `parametersSchema.neon`) | `phpVersion: 80200`, or `min: 80200` and `max: 80699` |
+| Floor only | Rector `->withPhpVersion(PhpVersion::PHP_82)`, `->phpVersion(…)`, `UP_TO_PHP_82` or `withPhpSets(php82: true)`; `config.platform.php` in `composer.json` | all name the floor, so they change only when the floor changes |
+
+The Rector entry is the one a PHP-version change misses. When the config registers `ExtEmConfRector` with `TYPO3_VERSION_CONSTRAINT` set and its paths include `ext_emconf.php`, every Rector run replaces the value of an existing `php` key under `constraints.depends` with `PHP_VERSION_CONSTRAINT`; with `PHP_VERSION_CONSTRAINT` absent, it writes `''` (ssch/typo3-rector v3.19.0, `rules/CodeQuality/General/ExtEmConfRector.php`). A ceiling raised in `ext_emconf.php` but not in the Rector config is reverted by the next `rector process`. Configure the full range there, not only the new ceiling. The shipped template is `assets/Build/rector/rector.php`. Measured: a pull request adding PHP 8.6 to an extension changed `composer.json` and left `PHP_VERSION_CONSTRAINT` at `'8.1.0-8.5.99'`; only a later review found it.
+
+An `ext_emconf.php` without a `php` key under `constraints.depends` needs no change for the PHP-version update: `ExtEmConfRector` rewrites only a `php` key that exists and adds none. Whether the key belongs there is the separate check in the Required Fields Checklist below.
+
+The commands below list candidate lines; they do not replace the table. Open each file the table names and read the whole block around every hit.
+
+```bash
+jq -r '.require.php' composer.json
+php -r '$_EXTKEY = "x"; include "ext_emconf.php"; echo $EM_CONF["x"]["constraints"]["depends"]["php"] ?? "ext_emconf.php: no php key", PHP_EOL;'
+grep -rnE -A4 'PHP_VERSION_CONSTRAINT|withPhpVersion|->phpVersion\(|UP_TO_PHP_|withPhpSets\(|phpVersion:' Build/ rector.php phpstan*.neon* 2>/dev/null || true  # a PHPStan min/max pair follows phpVersion:
+jq -r '.config.platform.php // empty' composer.json
+grep -nE -A3 '^include:' .gitlab-ci.yml 2>/dev/null || true  # search every local file listed here too
+grep -rniE -A6 'php-version|php_version|php:' .github/workflows/ .gitlab-ci.yml .gitlab/ 2>/dev/null || true  # read the list under each hit
+grep -nE '^PHP_VERSION=|PHP_VERSION\} =~' Build/Scripts/runTests.sh 2>/dev/null || true
+grep -nE -A7 '^ *-p <' Build/Scripts/runTests.sh 2>/dev/null || true  # help line plus the per-version list
+grep -rniE 'php[^0-9]{0,20}[0-9]\.[0-9]' README.md Documentation/ 2>/dev/null || true  # also "PHP >= 8.2" and table rows
+```
+
+---
+
+## Complete Required Fields Checklist
+
+**Mandatory (MUST have):**
+- [ ] `title` - Extension name in English
+- [ ] `description` - Short, precise description
+- [ ] `version` - Semantic version (x.y.z format)
+- [ ] `category` - Valid category (be, fe, plugin, misc, etc.)
+- [ ] `state` - Valid state (stable, beta, alpha, etc.)
+- [ ] `constraints.depends.typo3` - TYPO3 version range
+- [ ] `constraints.depends.php` - PHP version range
+
+**Recommended (SHOULD have):**
+- [ ] `author` - Developer name(s)
+- [ ] `author_email` - Contact email(s)
+- [ ] `author_company` - Company name
+- [ ] `constraints.conflicts` - Conflicting extensions (even if empty array)
+- [ ] `constraints.suggests` - Suggested companion extensions
+
+**Complete Example:**
+```php
+<?php
+$EM_CONF[$_EXTKEY] = [
+    'title'          => 'My Extension Title',
+    'description'    => 'Provides specific functionality for TYPO3.',
+    'category'       => 'fe',
+    'author'         => 'Developer Name',
+    'author_email'   => 'developer@company.com',
+    'author_company' => 'Company Name GmbH',
+    'state'          => 'stable',
+    'version'        => '1.0.0',
+    'constraints'    => [
+        'depends' => [
+            'typo3' => '12.4.0-13.4.99',
+            'php'   => '8.1.0-8.4.99',
+        ],
+        'conflicts' => [],
+        'suggests'  => [],
+    ],
+];
+```
+
+---
+
+## Complete Validation Script
+
+```bash
+#!/bin/bash
+# validate-ext-emconf.sh
+
+ERRORS=0
+WARNINGS=0
+
+echo "=== ext_emconf.php Validation ===="
+echo ""
+
+# CRITICAL: Check for strict_types
+if grep -q "declare(strict_types" ext_emconf.php 2>/dev/null; then
+    echo "❌ CRITICAL: ext_emconf.php has declare(strict_types=1)"
+    echo "   TER upload will FAIL!"
+    ((ERRORS++))
+fi
+
+# CRITICAL: Check for $_EXTKEY usage
+if ! grep -q '\$EM_CONF\[$_EXTKEY\]' ext_emconf.php 2>/dev/null; then
+    echo "❌ CRITICAL: Must use \$EM_CONF[\$_EXTKEY], not hardcoded key"
+    ((ERRORS++))
+fi
+
+# CRITICAL: Check for custom code
+if grep -E '^(function|class|interface|trait|require|include)' ext_emconf.php 2>/dev/null; then
+    echo "❌ CRITICAL: ext_emconf.php contains custom code (functions/classes/requires)"
+    ((ERRORS++))
+fi
+
+# Check mandatory fields
+grep -q "'title' =>" ext_emconf.php || { echo "❌ Missing title"; ((ERRORS++)); }
+grep -q "'description' =>" ext_emconf.php || { echo "❌ Missing description"; ((ERRORS++)); }
+grep -qP "'version' => '[0-9]+\.[0-9]+\.[0-9]+" ext_emconf.php || { echo "❌ Missing or invalid version"; ((ERRORS++)); }
+
+# Check description is meaningful (>20 chars)
+DESC=$(grep -oP "'description' => '\K[^']+(?=')" ext_emconf.php)
+[[ ${#DESC} -lt 20 ]] && { echo "⚠️  Description too short (should be >20 chars)"; ((WARNINGS++)); }
+
+# Check category
+CATEGORY=$(grep -oP "'category' => '\K[a-z]+(?=')" ext_emconf.php)
+if [[ ! "$CATEGORY" =~ ^(be|module|fe|plugin|misc|services|templates|example|doc|distribution)$ ]]; then
+    echo "❌ Invalid category: $CATEGORY"
+    ((ERRORS++))
+fi
+
+# Check state
+STATE=$(grep -oP "'state' => '\K[a-z]+(?=')" ext_emconf.php)
+if [[ ! "$STATE" =~ ^(alpha|beta|stable|experimental|test|obsolete|excludeFromUpdates)$ ]]; then
+    echo "❌ Invalid state: $STATE"
+    ((ERRORS++))
+fi
+
+# Check constraints
+grep -A 5 "'depends' =>" ext_emconf.php | grep -q "'typo3'" || { echo "❌ Missing TYPO3 dependency"; ((ERRORS++)); }
+grep -A 5 "'depends' =>" ext_emconf.php | grep -q "'php'" || { echo "❌ Missing PHP dependency"; ((ERRORS++)); }
+
+# Check recommended author fields
+grep -q "'author' =>" ext_emconf.php || { echo "⚠️  Missing author"; ((WARNINGS++)); }
+grep "'author_email' =>" ext_emconf.php | grep -q "@" || { echo "⚠️  Missing or invalid author_email"; ((WARNINGS++)); }
+grep -q "'author_company' =>" ext_emconf.php || { echo "⚠️  Missing author_company"; ((WARNINGS++)); }
+
+echo ""
+echo "Validation complete: $ERRORS errors, $WARNINGS warnings"
+exit $ERRORS
+```
+
+---
+
+## Common Violations and Fixes
+
+### 1. Using declare(strict_types=1)
+
+❌ **WRONG - TER upload FAILS:**
+```php
+<?php
+declare(strict_types=1);
+$EM_CONF[$_EXTKEY] = [
+    'title' => 'My Extension',
+];
+```
+
+✅ **CORRECT:**
+```php
+<?php
+$EM_CONF[$_EXTKEY] = [
+    'title' => 'My Extension',
+];
+```
+
+### 2. Hardcoded Extension Key
+
+❌ **WRONG:**
+```php
+$EM_CONF['my_extension'] = [
+    'title' => 'My Extension',
+];
+```
+
+✅ **CORRECT:**
+```php
+$EM_CONF[$_EXTKEY] = [
+    'title' => 'My Extension',
+];
+```
+
+### 3. Invalid Category
+
+❌ **WRONG:**
+```php
+'category' => 'utility',  // Not a valid category
+```
+
+✅ **CORRECT:**
+```php
+'category' => 'misc',  // Use 'misc' for utilities
+```
+
+### 4. Invalid Version Format
+
+❌ **WRONG:**
+```php
+'version' => 'v1.0.0',  // No 'v' prefix
+'version' => '1.0',     // Must have 3 parts
+```
+
+✅ **CORRECT:**
+```php
+'version' => '1.0.0',
+```
+
+### 5. Missing PHP/TYPO3 Constraints
+
+❌ **WRONG:**
+```php
+'constraints' => [
+    'depends' => [
+        'extbase' => '12.4.0-12.4.99',
+    ],
+],
+```
+
+✅ **CORRECT:**
+```php
+'constraints' => [
+    'depends' => [
+        'typo3' => '12.4.0-13.4.99',
+        'php' => '8.1.0-8.4.99',
+        'extbase' => '12.4.0-12.4.99',
+    ],
+],
+```
+
+### 6. Mismatched composer.json Constraints
+
+❌ **WRONG:**
+
+composer.json:
+```json
+"require": {
+    "typo3/cms-core": "^13.4"
+}
+```
+
+ext_emconf.php:
+```php
+'typo3' => '12.4.0-12.4.99',  // Mismatch!
+```
+
+✅ **CORRECT:**
+
+composer.json:
+```json
+"require": {
+    "typo3/cms-core": "^13.4"
+}
+```
+
+ext_emconf.php:
+```php
+'typo3' => '13.4.0-13.4.99',  // Matches!
+```
+
+---
+
+## v14.3: ext_emconf.php Deprecation & Composer-Only Migration (#108345)
+
+TYPO3 v14.3 deprecates `ext_emconf.php` for Composer-installed extensions. An
+extension that still ships only `ext_emconf.php` triggers `E_USER_DEPRECATED`:
+
+> Extension "<key>" is having an ext_emconf.php file, which is deprecated.
+> Additionally the composer.json is missing "version" and "providesPackages" declaration.
+
+### Migration (keeps v12.4 / v13.4 working)
+
+Declare the metadata under `extra.typo3/cms` in `composer.json` so v14.3 treats the
+extension as "composer-only" and stops reading `ext_emconf.php`. **Keep
+`ext_emconf.php`** — v12.4/v13.4 still read it and ignore the unknown `extra` keys,
+so support for older LTS releases is unchanged.
+
+```json
+{
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "my_extension",
+            "version": "1.2.3",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
+}
+```
+
+An extension that bundles Composer libraries for classic mode lists each package it
+bundles instead. The key is the package name; the value is an optional path to a
+Composer vendor directory inside the extension:
+
+```json
+{
+    "autoload": {
+        "psr-4": { "Vendor\\MyExtension\\": "Classes/" }
+    },
+    "extra": {
+        "typo3/cms": {
+            "Package": {
+                "providesPackages": {
+                    "acme/pdf-lib": "Resources/Private/Php/ComposerVendor"
+                }
+            }
+        }
+    }
+}
+```
+
+TYPO3 includes `<path>/autoload.php` early only when the extension's `composer.json`
+has an `autoload` section and that file is Composer-generated (it must contain
+`return ComposerAutoloaderInit`); otherwise the path is skipped silently
+(`ClassLoadingInformationGenerator`, v14.3.10).
+
+### Gotchas (verified against `PackageManager` at v14.2.0, v14.3.0, v14.3.5, v14.3.10)
+
+1. **`providesPackages` declares the packages the extension bundles itself — an
+   empty `{}` is correct when it bundles none.** `isComposerOnlyCapable()` tests
+   `isset(...providesPackages)`, which an empty object passes; the changelog of
+   #108345 states the empty object explicitly. Measured: netresearch/t3x-nr-textdb
+   has declared `{}` since 2026-07-30 and its functional suite passes on TYPO3 ^14.3
+   (MariaDB, MySQL, PostgreSQL). `isComposerDependency()` accepts `php`,
+   `composer-runtime-api`, `ext-*`, the packages the Core ships (for example
+   `symfony/console`, `symfony/translation`, `psr/log`, `doctrine/dbal`; the full list
+   is the `require` block of `typo3/cms-core`, not every package of those vendors)
+   and packages listed in `providesPackages` of a loaded extension. Do not list a
+   library the extension does not bundle. What classic mode does with a required
+   library outside these sets is read from the code only and was not reproduced;
+   the testing framework (`PackageCollection`, 9.3.0) skips such non-extension
+   dependencies.
+   This gotcha used to blame the failsafe-container error on `{}`. The source case,
+   t3x-nr-temporal-cache commit 56f3a52 (2026-06-16), adds a non-empty mapping AND
+   loads `typo3/cms-reports` in `coreExtensionsToLoad` in one step, and the session
+   notes from the same day name an unloaded `reports` dependency as the cause of the
+   error (Gotcha 3). No record shows `{}` failing.
+2. **Both `version` AND `providesPackages` are required** to silence the deprecation.
+   `version` may live at the root or under `extra.typo3/cms`; prefer the latter so
+   Packagist/TER do not warn about a hardcoded root `version`.
+3. **Composer-only mode derives dependencies from composer `require`.** Every
+   `typo3/cms-*` in `require` becomes a HARD TYPO3 dependency. Align the
+   `constraints.depends` above to match, and load each one in the functional tests'
+   `coreExtensionsToLoad` (see the typo3-testing skill) — otherwise setup fails with
+   `Package "<key>" depends on package "<dep>" which does not exist.`, followed by
+   `Container entry "...ExtTablesFactory" is not available` (failsafe container).
+   The first message names the missing extension; the second is a follow-on error
+   of the same failed setup and names no cause of its own.
+
+### Validation Commands
+
+```bash
+# Does composer.json declare the composer-only metadata?
+# `version` may be at the root OR under extra.typo3/cms (see Gotcha #2)
+# providesPackages must be PRESENT; an empty object {} is valid (see Gotcha #1)
+jq -e '(.version // .extra["typo3/cms"].version) and (.extra["typo3/cms"].Package.providesPackages | type == "object")' composer.json
+
+# Run functional tests on v14.3 and assert zero deprecations
+typo3DatabaseDriver=pdo_sqlite .Build/bin/phpunit -c Build/phpunit/FunctionalTests.xml --display-deprecations
+```
+
+---
+
+## Quick Reference
+
+### Critical Checks
+```bash
+# Will TER upload fail?
+grep "declare(strict_types" ext_emconf.php && echo "❌ TER FAIL"
+
+# Uses $_EXTKEY?
+grep '\$EM_CONF\[$_EXTKEY\]' ext_emconf.php && echo "✅ OK"
+
+# Valid category?
+grep -oP "'category' => '\K[a-z]+(?=')" ext_emconf.php | grep -qE '^(be|module|fe|plugin|misc|services|templates|example|doc|distribution)$' && echo "✅ OK"
+
+# Valid state?
+grep -oP "'state' => '\K[a-z]+(?=')" ext_emconf.php | grep -qE '^(alpha|beta|stable|experimental|test|obsolete|excludeFromUpdates)$' && echo "✅ OK"
+```

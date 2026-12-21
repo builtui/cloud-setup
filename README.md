@@ -79,6 +79,16 @@ Pro Umgebung per `SKILL_SOURCES` erweitern. Kandidaten aus der Link Library (hoc
 - Ein Abschnitt in `~/.claude/CLAUDE.md` sagt, wann `poteto-mode` und `ponytail` geladen werden und wie die
   Cursor-Begriffe in Claude Code heißen. Ausschalten mit `WITH_PSTACK=0` bzw. `WITH_PONYTAIL=0`.
 
+### Rundumcheck (Standard an)
+
+`skills/rundumcheck/` ist ein vollständiges Paket: Ablauf, Prüfpunkte, Launch-Liste und alle benutzten fremden Skills in
+gelesenen, festen Fassungen (`zusatz/QUELLEN.md`, Lizenzen daneben). Beim Lauf wird nichts nachgeladen. Das Setup kopiert
+den ganzen Ordner nach `~/.claude/skills/rundumcheck`. Starten: „Mach einen Rundumcheck“, weitermachen: „Rundumcheck
+fortsetzen“. Ausschalten mit `WITH_RUNDUMCHECK=0`.
+
+In Umgebungen ohne dieses Setup oder auf dem eigenen Rechner:
+`git clone --depth 1 https://github.com/builtui/cloud-setup` und `skills/rundumcheck/SKILL.md` lesen lassen.
+
 ## Helfer, die das Skript installiert
 
 | Befehl | Wofür |
@@ -175,7 +185,7 @@ noch das Project-Eigene.
 | `EXPLORE_MODEL=haiku` | Ersetzt den eingebauten Such-Helfer `Explore` (läuft sonst auf dem Hauptmodell) durch `~/.claude/agents/Explore.md` mit günstigem Modell. Getestet in einem frischen Claude-Code-Prozess der VM: Explore lief auf Haiku. Leer = Standard | an |
 | `WITH_CF_CLI=1` | Cloudflare-CLI `cf` (Beta, `CF_CLI_VERSION`, getestet 1.0.0-rc.4), Telemetrie aus (`CF_SEND_TELEMETRY=false`). Token als `CLOUDFLARE_API_TOKEN` | an |
 | `WITH_EMULATE=1` | vercel-labs/emulate: lokale Stellvertreter für GitHub, Google, Slack, Vercel u. a. für Tests ohne echte Konten | aus, pro Projekt |
-| `WITH_REACT_DOCTOR=1` | react-doctor für React-Projekte, immer mit `--no-telemetry --no-supply-chain` (sonst gehen Daten an den Anbieter) | aus, pro Projekt |
+| `WITH_REACT_DOCTOR=0` | react-doctor (feste Version `REACT_DOCTOR_VERSION`), immer mit `--no-telemetry --no-supply-chain` (sonst gehen Daten an den Anbieter). Nutzt auch der Rundumcheck | an |
 
 | `WITH_HCLOUD=1` | Hetzner-CLI `hcloud` aus dem GitHub-Release, mit Prüfsumme (`HCLOUD_VERSION`, leer = neueste). Token als `HCLOUD_TOKEN` | aus |
 | `WITH_QUITT=1` + `QUITT_URL` | Kommandozeile der Quitt-Agentenschnittstelle (`$QUITT_URL/cli/quitt.mjs`). Token aus `QUITT_TOKEN` oder per `op read "$QUITT_TOKEN_REF"` | aus |

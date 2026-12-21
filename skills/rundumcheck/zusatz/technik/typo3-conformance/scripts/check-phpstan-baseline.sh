@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Lufox Digital GmbH
+
+# TYPO3 Extension Conformance Checker - PHPStan Baseline Validation
+# Verifies that new code does not add errors to phpstan-baseline.neon
+#
+# Usage:
+#   ./check-phpstan-baseline.sh [path-to-extension]
+#
+# Returns:
+#   0 = No baseline additions detected
+#   1 = New errors added to baseline (violation)
+
+set -euo pipefail
+# shellcheck source-path=SCRIPTDIR
+# shellcheck disable=SC1091  # sourced relative to this script
+source "$(dirname "${BASH_SOURCE[0]}")/lib/git.sh"
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# Parse arguments
+PROJECT_ROOT="${1:-.}"
+cd "$PROJECT_ROOT" || exit 1
+
+echo "Checking PHPStan baseline hygiene in: $PROJECT_ROOT"
+echo
+
+# Check if git repository (a worktree or submodule has a .git file, not a directory)
+if ! project_git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo -e "${YELLOW}⚠️  Not a git repository - skipping baseline check${NC}"
+    exit 0
+fi
+
+# Find baseline file
+BASELINE_FILE=""
+for path in "Build/phpstan-baseline.neon" "phpstan-baseline.neon" ".phpstan/baseline.neon"; do
+    if [ -f "$path" ]; then
+        BASELINE_FILE="$path"
+        break
+    fi
+done
+
+if [ -z "$BASELINE_FILE" ]; then
+    echo -e "${GREEN}✅ No baseline file found - all code passes PHPStan level 10!${NC}"
+    exit 0
+fi
+
+echo "Found baseline file: $BASELINE_FILE"
+echo
+
+# Check if baseline is modified in current changes. The working-tree file is
+# compared with its index copy here: `git diff` would hash the working-tree
+# file and run a clean filter named in the extension's config. Carriage
+# returns are ignored on both sides, as git's line-ending conversion would.
+# An untracked baseline counts as unchanged, as it does for `git diff`.
+baseline_modified() {
+    local indexed
+    # The trailing x keeps $(...) from dropping final newlines.
+    indexed=$(project_git show --no-textconv ":./$BASELINE_FILE" 2>/dev/null && printf x) || return 1
+    [ "$(printf '%s' "$indexed" | tr -d '\r')" != "$(tr -d '\r' < "$BASELINE_FILE"; printf x)" ]
+}
+if baseline_modified; then
+    echo -e "${YELLOW}⚠️  Baseline file has uncommitted changes${NC}"
+    echo
+
+    # Total error count: the sum of every "count:" entry, committed vs. working tree
+    # (HEAD:./path is resolved relative to the current directory, not the repo root)
+    sum_counts() {
+        awk '/^[[:space:]]+count:[[:space:]]+[0-9]+/ { total += $2 } END { print total + 0 }'
+    }
+    BEFORE_COUNT=$( (project_git show --no-textconv "HEAD:./$BASELINE_FILE" 2>/dev/null || true) | sum_counts)
+    AFTER_COUNT=$(sum_counts < "$BASELINE_FILE")
+
+    if [ "$AFTER_COUNT" -gt "$BEFORE_COUNT" ]; then
+        ADDED=$((AFTER_COUNT - BEFORE_COUNT))
+        echo -e "${RED}❌ BASELINE VIOLATION DETECTED${NC}"
+        echo
+        echo "Error count increased: $BEFORE_COUNT → $AFTER_COUNT (+$ADDED errors)"
+        echo
+        echo "New code added $ADDED errors to the baseline!"
+        echo
+        echo "The baseline exists only for legacy code."
+        echo "All new code MUST pass PHPStan level 10 without baseline suppression."
+        echo
+        echo -e "${YELLOW}How to fix:${NC}"
+        echo "1. Run: composer ci:php:stan"
+        echo "2. Review the new errors reported"
+        echo "3. Fix the underlying issues (see coding-guidelines.md for patterns)"
+        echo "4. Revert baseline changes: git checkout $BASELINE_FILE"
+        echo "5. Verify: composer ci:php:stan should pass with original baseline"
+        echo
+        exit 1
+    elif [ "$AFTER_COUNT" -lt "$BEFORE_COUNT" ]; then
+        REMOVED=$((BEFORE_COUNT - AFTER_COUNT))
+        echo -e "${GREEN}✅ Excellent! Baseline reduced by $REMOVED errors${NC}"
+        echo
+        echo "You fixed existing baseline issues - great work!"
+        echo
+    else
+        echo -e "${YELLOW}⚠️  Baseline modified but count unchanged${NC}"
+        echo
+        echo "Review the baseline diff to ensure changes are intentional:"
+        echo "  git diff $BASELINE_FILE"
+        echo
+    fi
+else
+    echo -e "${GREEN}✅ No changes to baseline file${NC}"
+fi
+
+# Check for baseline in staged changes
+if project_git diff --no-ext-diff --cached --quiet "$BASELINE_FILE" 2>/dev/null; then
+    echo -e "${GREEN}✅ No baseline changes staged for commit${NC}"
+else
+    echo
+    echo -e "${YELLOW}⚠️  Warning: Baseline file is staged for commit${NC}"
+    echo
+    echo "Review staged baseline changes:"
+    echo "  git diff --cached $BASELINE_FILE"
+    echo
+fi
+
+echo
+echo -e "${GREEN}✅ PHPStan baseline hygiene check passed${NC}"
+exit 0
