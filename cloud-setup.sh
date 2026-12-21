@@ -47,6 +47,7 @@ echo "== cloud-setup start $(date -Is) =="
 : "${WITH_SKILLS:=1}"         # Skills aus GitHub nach ~/.claude/skills holen
 : "${WITH_PSTACK:=1}"         # pstack (cursor/plugins): poteto-mode, principle-*, tdd, how, why … plus Agents
 : "${WITH_PONYTAIL:=1}"       # ponytail (DietrichGebert/ponytail): kleinste Lösung, ponytail-review/-audit
+: "${WITH_RUNDUMCHECK:=1}"   # Komplettprüfung bis zur Launch-Reife, ganzer Ordner skills/rundumcheck aus diesem Repo
 : "${WITH_REPO_HOOKS:=1}"     # <repo>/.claude/cloud-setup.sh jedes Repos ausführen
 : "${LOCAL_CI:=1}"            # Sessions prüfen in der VM statt über GitHub Actions
 : "${WITH_RULES:=1}"          # Grundregeln (Stack, Design, Arbeitsweise, additiv, Tests nach Gewicht)
@@ -159,6 +160,7 @@ skills_job() {
   [ "$WITH_SKILLS" = 1 ] || return 0
   mkdir -p /root/.claude/skills
   local tmp; tmp=$(mktemp -d)
+  [ "$WITH_RUNDUMCHECK" = 1 ] && SKILL_SOURCES="$SKILL_SOURCES builtui/cloud-setup:rundumcheck"
   for src in $SKILL_SOURCES; do
     local repo="${src%%:*}" list="${src#*:}"
     local dir="$tmp/${repo//\//_}"

@@ -79,6 +79,16 @@ Pro Umgebung per `SKILL_SOURCES` erweitern. Kandidaten aus der Link Library (hoc
 - Ein Abschnitt in `~/.claude/CLAUDE.md` sagt, wann `poteto-mode` und `ponytail` geladen werden und wie die
   Cursor-Begriffe in Claude Code heißen. Ausschalten mit `WITH_PSTACK=0` bzw. `WITH_PONYTAIL=0`.
 
+### Rundumcheck (Standard an)
+
+`skills/rundumcheck/` ist ein vollständiges Paket: Ablauf, Prüfpunkte, Launch-Liste und alle benutzten fremden Skills in
+gelesenen, festen Fassungen (`zusatz/QUELLEN.md`, Lizenzen daneben). Beim Lauf wird nichts nachgeladen. Das Setup kopiert
+den ganzen Ordner nach `~/.claude/skills/rundumcheck`. Starten: „Mach einen Rundumcheck“, weitermachen: „Rundumcheck
+fortsetzen“. Ausschalten mit `WITH_RUNDUMCHECK=0`.
+
+In Umgebungen ohne dieses Setup oder auf dem eigenen Rechner:
+`git clone --depth 1 https://github.com/builtui/cloud-setup` und `skills/rundumcheck/SKILL.md` lesen lassen.
+
 ## Helfer, die das Skript installiert
 
 | Befehl | Wofür |
