@@ -22,11 +22,14 @@ Je Eintrag: zuletzt geprüft in Runde <n> bei Commit <hash>, oder offen.
 Werte: offen, R<n> geprüft, teilweise (Grund), nicht prüfbar (Grund), trifft nicht zu (Grund)
 
 ## Zusatz-Skills und Launch
-Je Skill und je Punkt aus launch.md: Stand und Beleg.
+Je Skill, je Zeile aus technik.md und je Punkt aus launch.md: Stand und Beleg.
+
+## Mac-Teil (nur Swift)
+Je Schritt: offen, läuft, grün oder Fehler, mit Commit, Gerät und Systemversion.
 
 ## Funde
 | Nr. | Runde | Schwere | Was passiert wann | Beleg | Gegenprüfung | Stand | PR | Korrektur gegengeprüft |
-Stand: Verdacht, bestätigt, behoben, verworfen (Grund), unklar, zurückgestellt (Grund), Vorschlag, vertraulich
+Stand: Verdacht, bestätigt, behoben, behoben und Mac-Test offen, verworfen (Grund), unklar, zurückgestellt (Grund), Vorschlag, vertraulich
 
 ## Runden
 | Runde | Zeitraum | Abgedeckt | Neue Funde kritisch / hoch / mittel / niedrig |

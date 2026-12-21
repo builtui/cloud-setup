@@ -9,7 +9,7 @@ Prüfe das ganze Projekt, behebe, was du findest, und wiederhole das, bis eine k
 
 **Genauigkeit geht vor Tempo und Verbrauch.** Der Check darf viele Sitzungen und mehrere Wochen dauern. Kürze nie ab, um zu sparen: keine Stichproben statt vollständiger Prüfung, kein „sieht gut aus“, keine ausgelassenen Bereiche. Was du nicht geprüft hast, nennst du auch so.
 
-**Was zuerst gilt:** Ein Schwerpunkt oder eine Einschränkung beim Aufruf („nur Sicherheit“, „nur prüfen, nichts ändern“) geht diesem Ablauf vor. Die Regeln des Projekts (CLAUDE.md, Projektanweisungen) gelten weiter, auch für Branches, Zusammenführen und Ausliefern.
+**Was zuerst gilt:** Ein Schwerpunkt oder eine Einschränkung beim Aufruf („nur Sicherheit“, „nur prüfen, nichts ändern“) geht diesem Ablauf vor. Bei „nur prüfen“ entsteht im Repo nur der Stand, auf einem eigenen Branch. Die Regeln des Projekts (CLAUDE.md, Projektanweisungen) gelten weiter, auch für Branches, Zusammenführen und Ausliefern.
 
 ## Was im Paket liegt
 
@@ -19,6 +19,7 @@ Alles Nötige liegt neben dieser Datei. Nichts muss nachgeladen oder freigegeben
 |---|---|
 | `vorlage-stand.md` | beim Start, Vorlage für den gespeicherten Stand |
 | `pruefpunkte.md` | vor jeder Prüfrunde |
+| `technik.md` | in Schritt 1, sobald klar ist, womit das Projekt gebaut ist |
 | `launch.md` | vor der Launch-Prüfung |
 | `zusatz-skills.md` | vor der ersten Prüfrunde: welcher mitgelieferte Skill wofür, und welche Regeln dort anders gelten |
 | `zusatz/` | die mitgelieferten Skills, jeweils erst bei Bedarf lesen |
@@ -43,13 +44,13 @@ Eine Sitzung kann jederzeit am Nutzungslimit enden. Committe und pushe den Stand
 
 **Vertrauliches:** Ist ein Repo öffentlich, stehen ungelöste Sicherheitslücken weder im Stand noch in Pull Requests. Sie kommen in den privaten Arbeitsordner und in den Bericht, im Stand steht nur „vertraulicher Fund“ mit Nummer. Zugangsdaten schreibst du nirgends hin, auch nicht gekürzt.
 
-**Arbeitsordner** für Zwischenergebnisse, außerhalb des Repos: `/mnt/project-files/rundumcheck/<repo>/`, falls `/mnt/project-files` existiert, sonst `$HOME/rundumcheck/<repo>/`. Trag ihn in den Stand ein. Liegt er nur auf dem eigenen Rechner der Sitzung, kann er verloren gehen. Alles Wichtige gehört dann zusätzlich in den Stand.
+**Arbeitsordner** für Zwischenergebnisse, außerhalb des Repos: `/mnt/project-files/rundumcheck/<repo>/`, falls `/mnt/project-files` existiert, sonst `$HOME/rundumcheck/<repo>/`. Nennt der Nutzer einen anderen, nimm den. Trag ihn in den Stand ein. Liegt er nur auf dem eigenen Rechner der Sitzung, kann er verloren gehen. Alles Wichtige gehört dann zusätzlich in den Stand.
 
 ## 1. Verstehen
 
 1. Lies Code, Doku, Projektregeln und offene Aufgaben. Halte fest, was das Projekt leisten soll, für wen, und was es ausdrücklich verspricht (Oberfläche, Website, Doku).
 2. Erfasse vollständig: Bereiche, Seiten und Ansichten, Endpunkte, Webhooks, Hintergrundaufgaben, Rollen, gespeicherte Daten, fremde Dienste. Zähle mit Suchbefehlen nach, nicht aus dem Gedächtnis. Diese Listen sind der Maßstab dafür, ob wirklich alles geprüft wurde.
-3. Starte das Projekt, lass Build und Tests laufen und notiere den Ausgangszustand.
+3. Stell fest, womit es gebaut ist, und wähle in `technik.md` die passenden Prüfungen. Starte das Projekt, lass Build und Tests laufen und notiere den Ausgangszustand. Fehlende Werkzeuge für Build, Tests und Browser darfst du in der Cloud-Sitzung installieren.
 4. Bau dir einen wiederholbaren Weg, das echte Programm zu bedienen, mit Testdaten und Konten für jede Rolle (`zusatz/create-verification-skill`). Den brauchst du in jeder Runde.
 5. Sieh in der Git-Historie nach, wo am häufigsten geändert und repariert wurde. Dort fängst du an, der Rest kommt danach vollständig dran.
 
@@ -57,7 +58,7 @@ Eine Sitzung kann jederzeit am Nutzungslimit enden. Committe und pushe den Stand
 
 Jede Runde deckt das ganze Projekt ab, mit frischen Helfern, die frühere Funde nicht kennen. Wechsle den Blickwinkel, damit nicht jede Runde dieselben Stellen übersieht:
 
-- **Runde 1, nach Bereichen:** jeder Bereich mal jeder zutreffende Punkt aus `pruefpunkte.md`. Dazu die Zusatz-Skills laut `zusatz-skills.md`, einschließlich der vertieften Sicherheitsprüfung.
+- **Runde 1, nach Bereichen:** jeder Bereich mal jeder zutreffende Punkt aus `pruefpunkte.md`. Dazu die Zusatz-Skills laut `zusatz-skills.md`, einschließlich der vertieften Sicherheitsprüfung, und die Prüfungen aus `technik.md`.
 - **Runde 2, nach Abläufen:** jeder Weg eines Nutzers von Anfang bis Ende, für jede Rolle, im laufenden Programm. Dazu die Launch-Prüfung nach `launch.md`.
 - **Runde 3, als Gegner:** Helfer versuchen, das Projekt zu brechen: Angreifer von außen, neugieriger Kunde mit eigenem Konto, ungeduldiger Nutzer, ausfallender Fremddienst, sehr viele Daten. Es zählt nur, was sie wirklich ausgelöst haben.
 - **Weitere Runden:** wieder über das ganze Projekt, mit neuem Zuschnitt der Bereiche und besonders gründlich dort, wo zuletzt geändert wurde.
@@ -72,7 +73,7 @@ Jede Runde deckt das ganze Projekt ab, mit frischen Helfern, die frühere Funde 
 - Was unklar bleibt, heißt „unklar“ und kommt in den Bericht. Erfinde keine Probleme, um die Liste zu füllen, und verschweige keine, um fertig zu werden.
 - Teste auf Live-Systemen nur lesend. Keine echten Nachrichten, Bestellungen oder Zahlungen.
 
-**Schwere:** *kritisch* = Datenverlust, fremder Zugriff, falsches Geld, Produkt nicht nutzbar. *hoch* = wichtiger Ablauf kaputt oder Schutz umgehbar unter realistischen Umständen, rechtliche Pflicht verletzt. *mittel* = Fehler mit Umweg, spürbare Lücke, Aufbau, der bald zu Fehlern führt. *niedrig* = Feinschliff.
+**Schwere** nach tatsächlicher Wirkung, auch für Funde aus Zusatz-Skills mit eigener Skala: *kritisch* = Datenverlust, fremder Zugriff, spürbar falsches Geld, Produkt nicht nutzbar. *hoch* = wichtiger Ablauf kaputt oder Schutz umgehbar unter realistischen Umständen, rechtliche Pflicht verletzt, Beträge falsch gerundet. *mittel* = Fehler mit Umweg, spürbare Lücke, Aufbau, der bald zu Fehlern führt. *niedrig* = Feinschliff.
 
 ## 4. Beheben
 

@@ -14,7 +14,7 @@ Sie liegen unter `zusatz/<name>/SKILL.md`. Lies sie dort als Datei, auch wenn ei
 | `diagnosing-bugs` | 3 und 4 | Fehler zuverlässig auslösen und Ursache finden |
 | `blast-radius` | 4 | Folgen einer Änderung an anderer Stelle |
 
-Projekte ohne Oberfläche lassen die Skills für Oberflächen weg.
+Projekte ohne Oberfläche lassen die Skills für Oberflächen weg, reine Apps für iPhone und Mac die für Web-Oberflächen. Skills für bestimmte Technologien stehen in `technik.md`.
 
 ## Was hier anders gilt
 
@@ -32,7 +32,20 @@ Bei Widerspruch gilt der Rundumcheck. Das betrifft vor allem:
 
 Standard, sobald das Projekt Login, Schnittstellen nach außen, Zahlungen, Datei-Uploads oder personenbezogene Daten hat. Im Zweifel ja. Eine reine statische Seite ohne all das braucht nur die Punkte aus `pruefpunkte.md`.
 
-Kopiere den Ordner zuerst in den Arbeitsordner und nutze die Kopie als `SKILL_DIR`, sonst liest die Prüfung im Zweifel ihre eigenen Dateien mit. Folge dann `UNIT-REVIEW.md`, „Quick start“, ab `advise.cjs`. Benötigt `node`. Die Antworten auf die Rückfragen stehen fest:
+Kopiere den Ordner zuerst in den Arbeitsordner und nutze die Kopie als `SKILL_DIR`, sonst liest die Prüfung im Zweifel ihre eigenen Dateien mit. Folge dann `UNIT-REVIEW.md`, „Quick start“, ab `advise.cjs`. Benötigt `node`. Gib alle Pfade absolut an. Lies in `UNIT-REVIEW.md` neben „Quick start“ auch „Steps“, „Second check“, „Second unit pass“ und „Cross-unit pass“, dort stehen die Befehle. Reihenfolge:
+
+1. `advise.cjs`, dann Bedrohungsmodell, dann `plan-units.cjs`
+2. alle Einheiten prüfen, Antworten nach `results/`
+3. zweiter Durchgang über alle Einheiten, Antworten nach `results-2/`
+4. `merge-units.cjs` mit beiden Ordnern, dann Gegenprüfung aller Funde
+5. Durchgang über Einheiten hinweg, dann die weiteren Durchgänge in der Reihenfolge von `advise.cjs`
+6. `final-report.cjs`; „INCOMPLETE“ oder Exit 3 heißt: genannte Lücken nachholen
+
+Die Zeitschätzung von `advise.cjs` gilt für mittleren Aufwand und liegt hier zu niedrig.
+
+Hast du keine Subagenten, übernimmst du die Rollen nacheinander selbst, obwohl die Anleitung das ausschließt. Die Antworten kommen in dieselben Dateien (`results/u001.json`, `check-results/check-001.json`). Im Bericht steht dann, dass die Gegenprüfung nicht unabhängig war.
+
+Die Antworten auf die Rückfragen stehen fest:
 
 | Frage | Antwort |
 |---|---|

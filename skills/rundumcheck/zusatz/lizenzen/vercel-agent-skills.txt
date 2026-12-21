@@ -1,0 +1,2 @@
+vercel-labs/agent-skills, react-best-practices by Vercel. The upstream repository has no separate licence file; its
+README and the skill's front matter declare the licence as MIT.

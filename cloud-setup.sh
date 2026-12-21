@@ -38,7 +38,8 @@ echo "== cloud-setup start $(date -Is) =="
 : "${WITH_CF_CLI:=1}"         # Cloudflare-CLI cf (Beta, für Agenten gebaut), Telemetrie aus
 : "${CF_CLI_VERSION:=1.0.0-rc.4}"
 : "${WITH_EMULATE:=0}"        # vercel-labs/emulate: lokale Stellvertreter für GitHub, Resend, S3, Stripe …
-: "${WITH_REACT_DOCTOR:=0}"   # react-doctor: Prüfung für React-Code (nur React-Projekte)
+: "${WITH_REACT_DOCTOR:=1}"   # react-doctor: Prüfung für React-Code (nutzt auch der Rundumcheck)
+: "${REACT_DOCTOR_VERSION:=0.9.23}"  # gelesene Fassung, siehe skills/rundumcheck/technik.md
 : "${WITH_HCLOUD:=0}"         # Hetzner-CLI hcloud (Token als HCLOUD_TOKEN), Prüfsumme wird geprüft
 : "${HCLOUD_VERSION:=}"       # leer = neueste Version
 : "${WITH_QUITT:=0}"          # Quitt-CLI (Rechnungen/Belege über die Agenten-Schnittstelle)
@@ -148,7 +149,7 @@ npm_job() {
   [ "$WITH_VERCEL_CLI" = 1 ]    && pkgs="$pkgs vercel"
   [ "$WITH_CF_CLI" = 1 ]        && pkgs="$pkgs cf@$CF_CLI_VERSION"
   [ "$WITH_EMULATE" = 1 ]       && pkgs="$pkgs emulate"
-  [ "$WITH_REACT_DOCTOR" = 1 ]  && pkgs="$pkgs react-doctor"
+  [ "$WITH_REACT_DOCTOR" = 1 ]  && pkgs="$pkgs react-doctor@$REACT_DOCTOR_VERSION"
   pkgs="$(echo $pkgs)"
   [ -z "$pkgs" ] && { echo "npm: nichts zu tun"; return; }
   npm install -g --silent --no-fund --no-audit $pkgs || warn "npm -g: $pkgs"
