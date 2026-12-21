@@ -84,7 +84,8 @@ Pro Umgebung per `SKILL_SOURCES` erweitern. Kandidaten aus der Link Library (hoc
 `skills/rundumcheck/` ist ein vollständiges Paket: Ablauf, Prüfpunkte, Launch-Liste und alle benutzten fremden Skills in
 gelesenen, festen Fassungen (`zusatz/QUELLEN.md`, Lizenzen daneben). Beim Lauf wird nichts nachgeladen. Das Setup kopiert
 den ganzen Ordner nach `~/.claude/skills/rundumcheck`. Starten: „Mach einen Rundumcheck“, weitermachen: „Rundumcheck
-fortsetzen“. Ausschalten mit `WITH_RUNDUMCHECK=0`.
+fortsetzen“, nach späteren Änderungen: „Rundumcheck für die Änderungen“. Funde und Stand liegen als GitHub-Issues im
+geprüften Repo (`issues.md`). Ausschalten mit `WITH_RUNDUMCHECK=0`.
 
 In Umgebungen ohne dieses Setup oder auf dem eigenen Rechner:
 `git clone --depth 1 https://github.com/builtui/cloud-setup` und `skills/rundumcheck/SKILL.md` lesen lassen.

@@ -25,6 +25,7 @@ Alles, was nach der Veröffentlichung Ärger macht, obwohl der Code läuft. Für
 
 - Backups laufen automatisch, liegen getrennt vom System, und die Wiederherstellung wurde wirklich ausprobiert, in einer Testumgebung.
 - Ausfälle und Fehler fallen auf: Überwachung von außen, Fehlererfassung ohne personenbezogene Daten, jemand wird benachrichtigt. Einmal auslösen.
+- Meldet ein Kunde einen Fehler, lässt sich der Vorfall aus Protokollen nachvollziehen, ohne dass dort Zugangsdaten oder unnötige personenbezogene Daten stehen.
 - Ausliefern und Zurückrollen sind beschrieben und erprobt.
 - Domains, Zertifikate, Abos und Schlüssel: Ablaufdaten und automatische Verlängerung.
 - Grenzen und Kosten fremder Dienste, Schutz vor Kostenexplosion, Verhalten bei erreichtem Limit.
