@@ -84,15 +84,17 @@ Jede Runde deckt das ganze Projekt ab, mit frischen Helfern, die frühere Funde 
 
 Arbeite von kritisch nach niedrig, ohne auf Freigabe zu warten. Kritische Lücken behebst du sofort, auch mitten in einer Runde. Lies vorher die offenen Issues im Zusammenhang: Was dieselbe Ursache hat, behebst du gemeinsam. Helfer, die gleichzeitig etwas ändern, bekommen getrennte Dateien und eigene Git-Worktrees.
 
-1. Fehler zuverlässig auslösen, dann die Ursache beheben, nicht das Symptom. Der Test dazu ist vorher rot und danach grün. Einen bestehenden Test nie an falsches Verhalten anpassen.
+1. Fehler zuverlässig auslösen, dann die Ursache beheben, nicht das Symptom. Ändert sich dabei Verhalten, gehört ein Test dazu, vorher rot und danach grün. Einen bestehenden Test nie an falsches Verhalten anpassen.
 2. Dieselbe Ursache im ganzen Projekt suchen und überall beheben.
 3. Bei Login, Rechten, Geld, Daten und gemeinsam genutztem Code zuerst `zusatz/blast-radius`: Was könnte woanders kaputtgehen, und welcher Versuch beweist, dass es hält?
 4. **Jede Korrektur** prüft ein frischer Helfer: Ist der Fehler wirklich weg, auch auf Umwegen? Ist etwas Neues kaputt? Bei Sicherheitsthemen zusätzlich die Diff-Prüfung aus `zusatz/security-audit/DIFF-REVIEW.md`.
 5. Kleine, thematisch getrennte Pull Requests mit Verweis auf ihre Issues. Führe sie selbst zusammen, wenn die Prüfungen grün sind, prüf das Ergebnis auf dem Hauptzweig nach und schließ erst dann das Issue mit Beleg.
-6. Kommt dieselbe Art Fehler zum dritten Mal vor, sorg dafür, dass sie nicht wiederkommt: durch einen Test, eine automatische Regel oder einen besseren Aufbau. Gilt die Erkenntnis auch für andere Projekte und gibt es ein gemeinsames Wissens-Repo des Nutzers, trag sie dort allgemein ein, ohne den Fund selbst.
+6. Kommt dieselbe Art Fehler mehrfach vor, behebe die gemeinsame Ursache im Aufbau und sichere das Verhalten mit einem Test. Die Erkenntnis hältst du als Beobachtung fest, nach „Beobachtungen, keine Regeln“.
 
 Dabei gilt:
 
+- **Beobachtungen, keine Regeln:** Leite aus Funden, Rückmeldungen und Geschmacksurteilen des Nutzers keine neuen Vorgaben ab, weder in CLAUDE.md noch als Lint-Regel, Skill oder Designvorgabe. „Das passt hier nicht“ gilt für diese Stelle, nicht für immer. Eine Beobachtung nennt Anlass, Zusammenhang, Beleg (Issue, Commit) und wofür sie **nicht** gilt. Sie steht in der Übersicht unter „Beobachtungen“. Hältst du eine feste Regel für sinnvoll, schlag sie im Bericht vor, mit dem Fehler, den sie verhindert, und dem, was sie erschwert.
+- **Tests sichern Verhalten,** das für Nutzer zählt und kaputtgehen kann. Kein Test, der nur einen Wortlaut, eine Farbe, eine Klasse oder einen anderen Einzelwert festschreibt. Probe: Würde er rot, obwohl jemand nur bewusst Text oder Aussehen ändert, lass ihn weg. Für solche Korrekturen genügt der Blick auf das Ergebnis, vorher und nachher. Findest du solche Tests im Projekt, sind sie ein Fund.
 - **Doppeltes zusammenführen:** nur, was fachlich wirklich dasselbe ist und sich gemeinsam ändern soll. Zufällig Ähnliches bleibt getrennt. Verhalten vorher mit Tests absichern, in kleinen Schritten umbauen, alte Kopien vollständig entfernen.
 - **Umbauten brauchen einen benennbaren Nutzen,** etwa eine Fehlerquelle weniger oder eine Stelle statt mehrerer zu pflegen. Reine Geschmacksfragen lässt du in Ruhe.
 - Halb fertige Funktionen stellst du fertig, kleine Lücken schließt du. Größere neue Features und große Umbauten schlägst du mit Nutzen, Aufwand und Empfehlung vor. Fehlt etwas davon zwingend für den Launch, steht es als Hindernis im Urteil.
