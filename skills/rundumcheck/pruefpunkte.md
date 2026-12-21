@@ -1,6 +1,6 @@
 # Prüfpunkte
 
-Jeder Bereich des Projekts mal jeder Punkt. Was nicht zutrifft, wird im Stand mit Grund als „trifft nicht zu“ eingetragen, nicht stillschweigend ausgelassen.
+Jeder Bereich des Projekts mal jeder Punkt. Was nicht zutrifft, wird in der Übersicht mit Grund als „trifft nicht zu“ eingetragen, nicht stillschweigend ausgelassen.
 
 ## Funktion
 
@@ -32,6 +32,7 @@ Jeder Bereich des Projekts mal jeder Punkt. Was nicht zutrifft, wird im Stand mi
 - Datei-Uploads: Typ, Größe, Name, Ablageort, Auslieferung.
 - Zugangsdaten im Code, in der Git-Historie, im ausgelieferten Browser-Code, in Logs und Fehlermeldungen.
 - Pakete mit bekannten Lücken, unsichere Voreinstellungen, Sicherheits-Header, Cookies, Cross-Origin-Freigaben, offene Verwaltungsseiten und Testzugänge.
+- Missbrauch ohne Einbruch: massenhafte Anmeldungen, Spam über Formulare und Einladungen, mehrfach genutzte Testphasen und Gutscheine.
 - KI-Funktionen: Können fremde Inhalte die KI zu Aktionen oder zur Herausgabe von Daten verleiten? Sind Kosten je Nutzer begrenzt?
 
 ## Daten
@@ -39,6 +40,8 @@ Jeder Bereich des Projekts mal jeder Punkt. Was nicht zutrifft, wird im Stand mi
 - Datenverlust, verschluckte Fehler, halbe Schreibvorgänge ohne Transaktion, falsche Reihenfolge.
 - Regeln in der Datenbank statt nur in der Oberfläche: Eindeutigkeit, Pflichtfelder, Verweise.
 - Migrationen auf leerem und auf gefülltem Bestand, Rückweg bei Fehlern.
+- Umstieg von der Version, die gerade live ist, auf die neue: mit gefülltem Bestand, offenen Sitzungen und alten Clients oder App-Versionen, die noch eine Weile mit dem neuen Server reden.
+- Neustart oder Absturz mitten in der Arbeit, mehrere Instanzen gleichzeitig: Läuft eine Aufgabe doppelt, oder geht sie verloren?
 - Löschen und Export: vollständig, auch in Dateien, Suchindex, Zwischenspeichern und bei fremden Diensten?
 
 ## Architektur

@@ -20,10 +20,10 @@ Projekte ohne Oberfläche lassen die Skills für Oberflächen weg, reine Apps f�
 
 Bei Widerspruch gilt der Rundumcheck. Das betrifft vor allem:
 
-- **Nachfragen und Freigaben:** Die Skills halten teils an und fragen den Nutzer. Der Aufruf des Rundumchecks ist die Zustimmung zu allem, was unten steht. Entscheide selbst und schreib es in den Stand.
+- **Nachfragen und Freigaben:** Die Skills halten teils an und fragen den Nutzer. Der Aufruf des Rundumchecks ist die Zustimmung zu allem, was unten steht. Entscheide selbst und schreib es in die Übersicht.
 - **Höchstzahl an Funden** (20, 15 und ähnlich) gilt nicht. Alle belegten Funde werden erfasst.
 - **„Nur ansehen, nichts beheben“, „nur ein Durchgang“, „ein Ablauf genügt“** gilt für den Helfer im jeweiligen Schritt, nicht für den Rundumcheck. Teile große Projekte auf, bis alles abgedeckt ist.
-- **Berichte:** keine eigenen HTML-Berichte, keine Dateien auf dem Schreibtisch, keine englischen Berichte an den Nutzer. Funde kommen in den Stand, Bildschirmfotos in den Arbeitsordner.
+- **Berichte:** keine eigenen HTML-Berichte, keine Dateien auf dem Schreibtisch, keine englischen Berichte an den Nutzer. Funde werden Issues, Bildschirmfotos in den Arbeitsordner.
 - **Hilfsseiten** von `break` und Testaufbauten löschst du nach der Auswertung wieder. Sie dürfen nie ausgeliefert werden.
 - `.cursor/skills/` heißt hier `.claude/skills/`. Den dort erzeugten Prüf-Skill darfst du im Projekt behalten, er hilft später weiter.
 - `improve-codebase-architecture`: nur Schritt 1 (Erkunden) und die Bewertung der Kandidaten. Kein HTML-Bericht, keine Fragerunde.
@@ -62,4 +62,4 @@ Die Antworten auf die Rückfragen stehen fest:
 
 - Ergebnisse liegen im Arbeitsordner. Nach einem Abbruch startest du nur Einheiten ohne gespeichertes Ergebnis.
 - Die Einheiten liest ein Helfer nur. Nachstellen übernimmst du danach in der eigenen Testumgebung, nie am Live-System.
-- Bestätigte und unklare Funde aus `FINAL-REPORT.md` überträgst du in den Stand. Der Bericht selbst kommt nicht ins Repo.
+- Bestätigte und unklare Funde aus `FINAL-REPORT.md` werden Issues nach `issues.md`. Der Bericht selbst kommt nicht ins Repo.

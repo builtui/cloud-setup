@@ -1,6 +1,6 @@
 # Prüfungen je Technologie
 
-Stelle in Schritt 1 fest, was im Projekt steckt, und trag die passenden Zeilen in den Stand ein. Ein Projekt kann mehrere haben, zum Beispiel eine iOS-App mit Cloudflare-Server. Die Skills liegen unter `zusatz/technik/<name>/`. Für sie gelten dieselben Abweichungen wie in `zusatz-skills.md`.
+Stelle in Schritt 1 fest, was im Projekt steckt, und trag die passenden Zeilen in die Übersicht ein. Ein Projekt kann mehrere haben, zum Beispiel eine iOS-App mit Cloudflare-Server. Die Skills liegen unter `zusatz/technik/<name>/`. Für sie gelten dieselben Abweichungen wie in `zusatz-skills.md`.
 
 **Für jedes Werkzeug und jeden Skill gilt:** Eine Meldung ist ein Verdacht, kein Fund. Sie geht durch „Belegen“ wie alles andere. Regeln für neue Projekte sind kein Grund, funktionierenden Code umzubauen. Entscheidend sind die Versionen, die das Projekt einsetzt, nicht die neuesten.
 
@@ -60,6 +60,6 @@ Zusätzlich: CloudKit-Rechte, geteilte Daten und deren Absender, Konflikte zwisc
 4. Nach Korrekturen: der Test dazu und alles, was sie berühren kann. Korrekturen bündeln, statt für jede einzeln zu starten.
 5. Was nur ein echtes Gerät zeigt (Käufe, Mitteilungen, CloudKit zwischen zwei Geräten, Kamera), kommt als kurze Liste zu „Braucht den Nutzer“.
 
-Fehlt ein Simulator für eine schon installierte Systemversion, leg ihn an und lösch ihn am Ende wieder. Weitere Systemversionen lädst du nicht ungefragt herunter, sie sind mehrere Gigabyte groß: im Stand als Lücke nennen und unter „Braucht den Nutzer“ vorschlagen. Pro Check nur ein Build und ein Simulator gleichzeitig. Wie viele Projekte parallel laufen, steuert der Nutzer. Ergebnisse nach jedem Schritt im Stand speichern.
+Fehlt ein Simulator für eine schon installierte Systemversion, leg ihn an und lösch ihn am Ende wieder. Weitere Systemversionen lädst du nicht ungefragt herunter, sie sind mehrere Gigabyte groß: in der Übersicht als Lücke nennen und unter „Braucht den Nutzer“ vorschlagen. Pro Check nur ein Build und ein Simulator gleichzeitig. Wie viele Projekte parallel laufen, steuert der Nutzer. Ergebnisse nach jedem Schritt in der Übersicht speichern.
 
 **Mac nicht erreichbar oder Freigabe fehlt:** Mach mit allem anderen weiter, trag den Mac-Teil als offen ein und versuch es bei jeder Fortsetzung erneut. Eine nötige Freigabe nennst du dem Nutzer einmal. Korrekturen heißen bis dahin „behoben, Mac-Test offen“ und werden erst nach grünem Mac-Test zusammengeführt, außer die Projektregeln sagen etwas anderes. Ohne Mac-Teil lautet das Urteil „Noch nicht, weil die Tests auf dem Mac offen sind“.

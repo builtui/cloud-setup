@@ -1,10 +1,11 @@
-# Vorlage für docs/rundumcheck/stand.md
+# Vorlage für das Übersichts-Issue
+
+Ohne GitHub-Issues dieselbe Vorlage als `docs/rundumcheck/stand.md`, dann mit einer Tabelle aller Funde.
 
 ```markdown
-# Rundumcheck: Stand
-
 - Begonnen: <Datum>, Commit <hash>, Modell <Name>
-- Paketfassung: <Commit aus zusatz/QUELLEN.md oder Datum>
+- Paketfassung: <Commit von builtui/cloud-setup oder Datum>
+- Umfang: <ganzes Projekt | Schwerpunkt | nur prüfen | Änderungen seit Commit …>
 - Arbeitsordner: <Pfad>
 - Runde: <n>, Status: <läuft | abgeschlossen>
 - **Nächster Schritt:** <ein Satz, so genau, dass eine neue Sitzung sofort weitermachen kann>
@@ -12,10 +13,12 @@
 ## Projekt
 Zweck, Nutzer, Versprechen. So startet und bedient man es: <Befehle, Testkonten ohne Passwörter>.
 Ausgangszustand: Build <…>, Tests <…>.
+Repos und Labels: <Repo, abweichende Labelnamen>
+Gemeinsam genutzter Code: <Ordner, Quell-Repo, Stand der Kopie, weitere Projekte, die ihn nutzen>
 
 ## Vollständige Listen
-Seiten und Ansichten, Endpunkte und Webhooks, Hintergrundaufgaben, Rollen, Daten, fremde Dienste.
-Je Eintrag: zuletzt geprüft in Runde <n> bei Commit <hash>, oder offen.
+Links zu den Kommentaren mit Seiten und Ansichten, Endpunkten und Webhooks, Hintergrundaufgaben, Rollen, Daten, fremden Diensten.
+Je Eintrag dort: zuletzt geprüft in Runde <n> bei Commit <hash>, oder offen.
 
 ## Abdeckung
 | Bereich | Funktion | Login | Schnittst. | Sicherheit | Daten | Architektur | Qualität | Bedienung | Vollständig |
@@ -28,8 +31,10 @@ Je Skill, je Zeile aus technik.md und je Punkt aus launch.md: Stand und Beleg.
 Je Schritt: offen, läuft, grün oder Fehler, mit Commit, Gerät und Systemversion.
 
 ## Funde
-| Nr. | Runde | Schwere | Was passiert wann | Beleg | Gegenprüfung | Stand | PR | Korrektur gegengeprüft |
-Stand: Verdacht, bestätigt, behoben, behoben und Mac-Test offen, verworfen (Grund), unklar, zurückgestellt (Grund), Vorschlag, vertraulich
+Im eigenen Repo: alle Issues mit Label `rundumcheck`. Hier nur, was dort nicht steht:
+- Issues in anderen Repos: <Links>
+- Verdachtsfälle und Widerlegtes: <Links zu den Kommentaren>
+- Vertrauliche Funde, nur bei öffentlichem Repo: <Nummern>
 
 ## Runden
 | Runde | Zeitraum | Abgedeckt | Neue Funde kritisch / hoch / mittel / niedrig |
@@ -38,8 +43,8 @@ Stand: Verdacht, bestätigt, behoben, behoben und Mac-Test offen, verworfen (Gru
 Selbst Entschiedenes mit Grund.
 
 ## Braucht den Nutzer
-Angaben, Entscheidungen, rechtliche Hinweise, je mit Vorschlag. Blockiert den Launch: ja oder nein.
+Angaben, Entscheidungen, rechtliche Hinweise als Links auf ihre Issues. Blockiert den Launch: ja oder nein.
 
 ## Endurteil
-Erst am Ende: launchbereit oder noch nicht, weil …
+Erst am Ende, für Commit <hash>: launchbereit oder noch nicht, weil …
 ```
