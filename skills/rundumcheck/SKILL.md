@@ -21,6 +21,7 @@ Alles Nötige liegt neben dieser Datei. Nichts muss nachgeladen oder freigegeben
 | `vorlage-stand.md` | beim Start, Vorlage für das Übersichts-Issue |
 | `pruefpunkte.md` | vor jeder Prüfrunde |
 | `technik.md` | in Schritt 1, sobald klar ist, womit das Projekt gebaut ist |
+| `angriffe.md` | vor Runde 3: Angriffe am laufenden Programm in der Testumgebung |
 | `launch.md` | vor der Launch-Prüfung |
 | `zusatz-skills.md` | vor der ersten Prüfrunde: welcher mitgelieferte Skill wofür, und welche Regeln dort anders gelten |
 | `zusatz/` | die mitgelieferten Skills, jeweils erst bei Bedarf lesen |
@@ -31,6 +32,8 @@ Mit dem Aufruf erlaubt der Nutzer Subagenten, in jeder nötigen Zahl. Lass unabh
 
 - Nimm allgemeine Subagenten auf dem Modell dieser Sitzung, nicht den Typ `Explore`. Der kann auf ein kleineres Modell eingestellt sein.
 - Jeder Prüf-Helfer bekommt Ziel, Bereich, die passenden Prüfpunkte und die Regeln aus „Belegen“. Er ändert nichts und liefert Funde mit Beleg sowie eine Liste dessen, was er tatsächlich gelesen und ausgeführt hat.
+- Gib jedem Helfer die Pfade der Dateien, die für ihn gelten (diese SKILL.md, `pruefpunkte.md`, Projektregeln), mit dem Auftrag, sie selbst zu lesen. Erzähl Regeln nicht nur nach, dabei gehen sie verloren.
+- Der Einwand eines Helfers ist ein Hinweis, kein Verbot. Prüf ihn und lass den Beleg entscheiden: ein Versuch am laufenden Programm, ein Test, die Stelle im Code. Ist er widerlegt, notier das und mach weiter. Ist er belegt, gilt er, auch wenn er ungelegen kommt.
 - Ein Helfer, der eine Behauptung oder Korrektur gegenprüft, war an ihr nicht beteiligt.
 - Hast du keine Subagenten, machst du dieselben Schritte nacheinander selbst und schreibst in den Bericht, dass die Gegenprüfung nicht unabhängig war.
 
@@ -64,7 +67,7 @@ Jede Runde deckt das ganze Projekt ab, mit frischen Helfern, die frühere Funde 
 
 - **Runde 1, nach Bereichen:** jeder Bereich mal jeder zutreffende Punkt aus `pruefpunkte.md`. Dazu die Zusatz-Skills laut `zusatz-skills.md`, einschließlich der vertieften Sicherheitsprüfung, und die Prüfungen aus `technik.md`.
 - **Runde 2, nach Abläufen:** jeder Weg eines Nutzers von Anfang bis Ende, für jede Rolle, im laufenden Programm. Dazu die Launch-Prüfung nach `launch.md`.
-- **Runde 3, als Gegner:** Helfer versuchen, das Projekt zu brechen: Angreifer von außen, neugieriger Kunde mit eigenem Konto, ungeduldiger Nutzer, ausfallender Fremddienst, sehr viele Daten. Es zählt nur, was sie wirklich ausgelöst haben.
+- **Runde 3, als Gegner:** Helfer versuchen, das Projekt zu brechen: Angreifer von außen, neugieriger Kunde mit eigenem Konto, ungeduldiger Nutzer, ausfallender Fremddienst, sehr viele Daten. Dazu vollständig die Liste aus `angriffe.md`, nur in der Testumgebung. Es zählt nur, was sie wirklich ausgelöst haben.
 - **Weitere Runden:** wieder über das ganze Projekt, mit neuem Zuschnitt der Bereiche und besonders gründlich dort, wo zuletzt geändert wurde.
 
 **Ende:** Mindestens diese drei Runden sind gelaufen, und die letzte vollständige Runde hat keinen neuen bestätigten Fund der Stufen kritisch, hoch oder mittel ergeben. Niedrige Funde sind behoben oder mit Grund als Issue offen. Finden sich nach fünf Runden an derselben Stelle immer neue Fehler, liegt die Ursache tiefer. Benenne sie und behebe sie dort oder schlag den Umbau vor.
@@ -76,6 +79,7 @@ Jede Runde deckt das ganze Projekt ab, mit frischen Helfern, die frühere Funde 
 - **Jeder Fund** geht an einen frischen Helfer mit dem Auftrag, ihn zu widerlegen. Er bekommt Behauptung, Fundstelle und Auslöser, aber nicht deine Begründung. Kleine Funde darfst du dafür bündeln. Seid ihr uneinig, entscheidet ein Versuch am laufenden Programm.
 - **Bestätigt heißt: sofort ein Issue,** nach vorheriger Suche nach Doppelten (`issues.md`).
 - Was unklar bleibt, bekommt ein Issue mit „unklar“ und kommt in den Bericht. Erfinde keine Probleme, um die Liste zu füllen, und verschweige keine, um fertig zu werden.
+- Lehnt das Modell einen Prüfschritt aus Sicherheitsgründen ab oder bricht eine Schutzsperre ihn ab, umgeh sie nicht durch Umformulieren. Trag den Schritt als „nicht geprüft, vom Modell abgelehnt“ in die Übersicht ein, prüf den Punkt, soweit es geht, durch Lesen des Codes und mach mit dem Rest weiter. Im Bericht steht er unter dem, was offen ist. Hat dabei ein anderes Modell übernommen, nenn auch das.
 - Teste auf Live-Systemen nur lesend. Keine echten Nachrichten, Bestellungen oder Zahlungen.
 
 **Schwere** nach tatsächlicher Wirkung, auch für Funde aus Zusatz-Skills mit eigener Skala: *kritisch* = Datenverlust, fremder Zugriff, spürbar falsches Geld, Produkt nicht nutzbar. *hoch* = wichtiger Ablauf kaputt oder Schutz umgehbar unter realistischen Umständen, rechtliche Pflicht verletzt, Beträge falsch gerundet. *mittel* = Fehler mit Umweg, spürbare Lücke, Aufbau, der bald zu Fehlern führt. *niedrig* = Feinschliff.

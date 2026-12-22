@@ -8,6 +8,7 @@ Jeder Bereich des Projekts mal jeder Punkt. Was nicht zutrifft, wird in der Übe
 - Falsche, leere, sehr lange und ungewöhnliche Eingaben, Umlaute, Emojis, sehr große Zahlen, Null, negative Werte.
 - Doppelklick, Zurück-Taste, Neuladen mitten im Vorgang, zwei Tabs, abgelaufene Sitzung.
 - Verbindungsabbruch und langsame Verbindung, Wiederholung nach Fehler: Entsteht etwas doppelt?
+- Verspätete Antworten: Zwei Anfragen kurz nacheinander auslösen und die erste künstlich langsamer beantworten lassen als die zweite, etwa beim schnellen Tippen in einer Suche, beim Wechsel von Filter, Tab oder Datensatz und beim automatischen Speichern. Bleibt das neuere Ergebnis stehen, oder überschreibt das alte es?
 - Zwei Personen ändern gleichzeitig dasselbe.
 - Rundung und Geldbeträge, Zeitzonen, Sommerzeit, Monats- und Jahreswechsel, Schaltjahr.
 - Erster Eintrag, letzter Eintrag, kein Eintrag, sehr viele Einträge.
