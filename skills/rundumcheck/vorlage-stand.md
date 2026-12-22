@@ -25,7 +25,7 @@ Je Eintrag dort: zuletzt geprüft in Runde <n> bei Commit <hash>, oder offen.
 Werte: offen, R<n> geprüft, teilweise (Grund), nicht prüfbar (Grund), trifft nicht zu (Grund)
 
 ## Zusatz-Skills und Launch
-Je Skill, je Zeile aus technik.md und je Punkt aus launch.md: Stand und Beleg.
+Je Skill, je Zeile aus technik.md und angriffe.md und je Punkt aus launch.md: Stand und Beleg.
 
 ## Mac-Teil (nur Swift)
 Je Schritt: offen, läuft, grün oder Fehler, mit Commit, Gerät und Systemversion.
